@@ -115,8 +115,11 @@ function Hobbies() {
       <div className="hobbies-blob hobbies-blob--2" style={{ background: activeHobby.color }} />
 
       <div className="hobbies-container">
-        <h2 className="section-title">Hobbies & Interests</h2>
-        <p className="hobbies-subtitle">Life beyond the screen</p>
+        <div className="section-header-center">
+          <span className="section-eyebrow">05 · Beyond The Code</span>
+          <h2 className="section-title">Hobbies &amp; Interests</h2>
+          <p className="hobbies-subtitle">Sports, travel, stories, and the moments that keep me energized</p>
+        </div>
 
         {/* ── Hobby pill tabs ── */}
         <div className="hobby-tabs">

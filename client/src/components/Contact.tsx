@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Mail, Phone, MapPin, Send, Github, Linkedin, CheckCircle, XCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Github, Linkedin, Code2, CheckCircle, XCircle } from 'lucide-react';
 import '../styles/Contact.css';
 import { submitContactForm } from '../services/api';
 
@@ -81,15 +81,18 @@ function Contact() {
   return (
     <div className={`contact ${isVisible ? 'visible' : ''}`} ref={contactRef}>
       <div className="contact-container">
-        <h2 className="section-title">Get In Touch</h2>
-        <p className="contact-subtitle">Let's work together on your next project</p>
+        <div className="section-header-center">
+          <span className="section-eyebrow">06 · Let&apos;s Connect</span>
+          <h2 className="section-title">Get In Touch</h2>
+          <p className="contact-subtitle">Let&apos;s build something impactful together</p>
+        </div>
 
         <div className="contact-content">
           <div className="contact-info">
             <h3>Contact Information</h3>
             <p className="contact-intro">
-              I'm currently seeking internship and entry-level SDE opportunities.
-              Feel free to reach out for collaborations, projects, or just to say hello!
+              I&apos;m a final-year B.Tech CSE student at JKLU specializing in full-stack development.
+              Open to full-time SDE / Full-Stack roles, freelance collaborations, and exciting product builds!
             </p>
 
             <div className="contact-details">
@@ -125,11 +128,14 @@ function Contact() {
             </div>
 
             <div className="social-links">
-              <a href="https://github.com/Tusharparihar05" target="_blank" rel="noopener noreferrer" className="social-link">
-                <Github size={24} />
+              <a href="https://github.com/Tusharparihar05" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="GitHub">
+                <Github size={22} />
               </a>
-              <a href="https://www.linkedin.com/in/tushar-parihar-4735b2350/" target="_blank" rel="noopener noreferrer" className="social-link">
-                <Linkedin size={24} />
+              <a href="https://leetcode.com/u/tusharparihar45/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LeetCode">
+                <Code2 size={22} />
+              </a>
+              <a href="https://www.linkedin.com/in/tushar-parihar-4735b2350/" target="_blank" rel="noopener noreferrer" className="social-link" aria-label="LinkedIn">
+                <Linkedin size={22} />
               </a>
             </div>
           </div>

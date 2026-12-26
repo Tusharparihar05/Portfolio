@@ -3,11 +3,11 @@
 ═══════════════════════════════════════════ */
 .hobbies {
   width: 100%;
-  padding: 8rem 0 6rem; /* ← increased top padding from 5rem to 6rem */
+  padding: 6.5rem 5%;
   background: var(--bg-secondary);
   position: relative;
   overflow: hidden;
-  scroll-margin-top: 100px; /* ← fixes anchor scroll position */
+  scroll-margin-top: 70px;
 }
 
 /* ── Animated ambient blobs ── */
@@ -58,10 +58,10 @@
 .hobbies-subtitle {
   text-align: center;
   color: var(--text-secondary);
-  font-size: 1.1rem;
-  margin-top: 0.5rem;
-  margin-bottom: 3.5rem;
-  letter-spacing: 0.05em;
+  font-size: 1.04rem;
+  margin-top: 1rem;
+  margin-bottom: 0;
+  letter-spacing: 0.02em;
 }
 
 /* ── Hobby tab pills ── */

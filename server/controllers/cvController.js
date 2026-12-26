@@ -10,7 +10,7 @@ exports.downloadPDF = (req, res) => {
   }
 
   res.setHeader('Content-Type', 'application/pdf');
-  res.setHeader('Content-Disposition', 'attachment; filename="Tushar_Scorecard_Resume.pdf"');
+  res.setHeader('Content-Disposition', 'attachment; filename="Tushar_Parihar_FullStack_Resume.pdf"');
   res.sendFile(filePath);
 };
 
@@ -26,6 +26,6 @@ exports.downloadDOCX = (req, res) => {
     'Content-Type',
     'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
   );
-  res.setHeader('Content-Disposition', 'attachment; filename="Tushar_Scorecard_Resume.docx"');
+  res.setHeader('Content-Disposition', 'attachment; filename="Tushar_Parihar_Resume.docx"');
   res.sendFile(filePath);
 };

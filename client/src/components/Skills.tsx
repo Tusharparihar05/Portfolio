@@ -9,86 +9,90 @@ interface Skill {
   color: string;
 }
 
+const SKILLS: Skill[] = [
+  // Frontend
+  { name: 'React.js', level: 90, icon: '⚛️', category: 'Frontend', color: '#38bdf8' },
+  { name: 'TypeScript', level: 85, icon: '📘', category: 'Frontend', color: '#3178c6' },
+  { name: 'JavaScript (ES6+)', level: 92, icon: '📜', category: 'Frontend', color: '#facc15' },
+  { name: 'HTML5 & CSS3', level: 95, icon: '🎨', category: 'Frontend', color: '#f97316' },
+  { name: 'Tailwind CSS', level: 86, icon: '💨', category: 'Frontend', color: '#22d3ee' },
+
+  // Backend & APIs
+  { name: 'Node.js', level: 86, icon: '🟢', category: 'Backend', color: '#4ade80' },
+  { name: 'Express.js', level: 85, icon: '🚂', category: 'Backend', color: '#94a3b8' },
+  { name: 'REST APIs & JWT', level: 88, icon: '🔐', category: 'Backend', color: '#a78bfa' },
+  { name: 'FastAPI', level: 74, icon: '⚡', category: 'Backend', color: '#14b8a6' },
+  { name: 'Redis Caching', level: 78, icon: '🧠', category: 'Backend', color: '#f43f5e' },
+
+  // Databases
+  { name: 'MongoDB', level: 84, icon: '🍃', category: 'Databases', color: '#22c55e' },
+  { name: 'MySQL', level: 80, icon: '🗄️', category: 'Databases', color: '#38bdf8' },
+  { name: 'Neo4j (Graph DB)', level: 76, icon: '🕸️', category: 'Databases', color: '#0ea5e9' },
+
+  // Core Languages
+  { name: 'C / C++ (DSA)', level: 92, icon: '⚙️', category: 'Languages', color: '#60a5fa' },
+  { name: 'Java', level: 84, icon: '☕', category: 'Languages', color: '#fb923c' },
+  { name: 'Python', level: 86, icon: '🐍', category: 'Languages', color: '#eab308' },
+  { name: 'Solidity', level: 74, icon: '🔷', category: 'Languages', color: '#818cf8' },
+
+  // DevOps, Cloud & Web3
+  { name: 'Docker & Compose', level: 80, icon: '🐳', category: 'DevOps & Web3', color: '#38bdf8' },
+  { name: 'Git & GitHub', level: 92, icon: '📦', category: 'DevOps & Web3', color: '#f97316' },
+  { name: 'Linux / Red Hat', level: 82, icon: '🐧', category: 'DevOps & Web3', color: '#ef4444' },
+  { name: 'Ethereum / Hardhat', level: 76, icon: '⛓️', category: 'DevOps & Web3', color: '#c084fc' },
+  { name: 'IPFS & Web3.js', level: 74, icon: '🌐', category: 'DevOps & Web3', color: '#2dd4bf' },
+];
+
+const CATEGORIES = ['All', 'Frontend', 'Backend', 'Databases', 'Languages', 'DevOps & Web3'];
+
 function Skills() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeCategory, setActiveCategory] = useState('All');
-  const [hoveredSkill, setHoveredSkill] = useState<string | null>(null);
-  // ── NEW: separate state to trigger bar animation after mount ──
   const [barsAnimated, setBarsAnimated] = useState(false);
   const skillsRef = useRef<HTMLDivElement>(null);
 
-  const skills: Skill[] = [
-    // Frontend
-    { name: 'React',       level: 85, icon: '⚛️', category: 'Frontend',    color: '#61dafb' },
-    { name: 'JavaScript',  level: 90, icon: '📜', category: 'Frontend',    color: '#f7df1e' },
-    { name: 'HTML/CSS',    level: 95, icon: '🎨', category: 'Frontend',    color: '#e44d26' },
-    // Backend
-    { name: 'Node.js',     level: 80, icon: '🟢', category: 'Backend',     color: '#68a063' },
-    { name: 'Express.js',  level: 75, icon: '🚂', category: 'Backend',     color: '#888888' },
-    { name: 'MongoDB',     level: 70, icon: '🍃', category: 'Backend',     color: '#4db33d' },
-    // Programming
-    { name: 'Python',      level: 85, icon: '🐍', category: 'Programming', color: '#3776ab' },
-    { name: 'Java',        level: 82, icon: '☕', category: 'Programming', color: '#f89820' },
-    { name: 'C/C++',       level: 85, icon: '⚙️', category: 'Programming', color: '#00599c' },
-    { name: 'Solidity',    level: 72, icon: '🔷', category: 'Programming', color: '#627eea' },
-    { name: 'VHDL',        level: 65, icon: '🔌', category: 'Programming', color: '#a855f7' },
-    // Tools & Platforms
-    { name: 'Git',              level: 90, icon: '📦', category: 'Tools', color: '#f05032' },
-    { name: 'Linux',            level: 80, icon: '🐧', category: 'Tools', color: '#fcc624' },
-    { name: 'Red Hat',          level: 75, icon: '🎩', category: 'Tools', color: '#ee0000' },
-    { name: 'Ganache',          level: 70, icon: '🍫', category: 'Tools', color: '#e4a663' },
-    { name: 'Ethereum',         level: 72, icon: '💎', category: 'Tools', color: '#627eea' },
-    { name: 'Machine Learning', level: 70, icon: '🤖', category: 'Tools', color: '#00d4ff' },
-    { name: 'Blockchain',       level: 75, icon: '⛓️', category: 'Tools', color: '#f7931a' },
-  ];
-
-  const categories = ['All', 'Frontend', 'Backend', 'Programming', 'Tools'];
-
-  const filteredSkills = activeCategory === 'All'
-    ? skills
-    : skills.filter(s => s.category === activeCategory);
+  const filteredSkills =
+    activeCategory === 'All'
+      ? SKILLS
+      : SKILLS.filter((s) => s.category === activeCategory);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          // Small delay so the section becomes visible first, then bars animate
-          setTimeout(() => setBarsAnimated(true), 200);
+          setTimeout(() => setBarsAnimated(true), 180);
         }
       },
       { threshold: 0.1 }
     );
     if (skillsRef.current) observer.observe(skillsRef.current);
-    return () => { if (skillsRef.current) observer.unobserve(skillsRef.current); };
+    return () => observer.disconnect();
   }, []);
 
-  // Re-trigger bar animation when category changes
   useEffect(() => {
     if (isVisible) {
       setBarsAnimated(false);
-      const t = setTimeout(() => setBarsAnimated(true), 100);
+      const t = setTimeout(() => setBarsAnimated(true), 90);
       return () => clearTimeout(t);
     }
-  }, [activeCategory]);
+  }, [activeCategory, isVisible]);
 
   const getLevelLabel = (level: number) =>
-    level >= 88 ? 'Expert'
-    : level >= 77 ? 'Advanced'
-    : level >= 65 ? 'Intermediate'
-    : 'Familiar';
+    level >= 88 ? 'Expert' : level >= 78 ? 'Advanced' : 'Proficient';
 
   return (
     <div className={`skills ${isVisible ? 'visible' : ''}`} ref={skillsRef}>
       <div className="skills-container">
+        <div className="section-header-center">
+          <span className="section-eyebrow">02 · Technical Arsenal</span>
+          <h2 className="section-title">Skills &amp; Tech Stack</h2>
+          <p className="skills-subtitle">
+            Full-stack engineering tools, backend architectures, databases, and core CS foundations I build with every day
+          </p>
+        </div>
 
-        {/* ── Header ── */}
-        <h2 className="section-title">Skills & Expertise</h2>
-        <p className="skills-subtitle">Technologies I work with</p>
-
-        {/* ── Main layout: avatar | skills ── */}
         <div className="skills-layout">
-
           {/* ── Left: Avatar Panel ── */}
           <div className="skills-avatar-panel">
             <div className="avatar-frame">
@@ -100,21 +104,21 @@ function Skills() {
                   (e.target as HTMLImageElement).style.display = 'none';
                 }}
               />
-              <div className="float-badge float-badge--top-left">⚛️ React</div>
-              <div className="float-badge float-badge--top-right">⛓️ Blockchain</div>
-              <div className="float-badge float-badge--bottom-left">🐧 Linux</div>
-              <div className="float-badge float-badge--bottom-right">🤖 ML</div>
+              <div className="float-badge float-badge--top-left">⚛️ React / TS</div>
+              <div className="float-badge float-badge--top-right">🟢 Node.js</div>
+              <div className="float-badge float-badge--bottom-left">🐳 Docker</div>
+              <div className="float-badge float-badge--bottom-right">🍃 MongoDB</div>
             </div>
 
             <div className="avatar-stats">
               <div className="avatar-stat">
-                <span className="avatar-stat-num">18</span>
+                <span className="avatar-stat-num">{SKILLS.length}+</span>
                 <span className="avatar-stat-label">Skills</span>
               </div>
               <div className="avatar-stat-divider" />
               <div className="avatar-stat">
-                <span className="avatar-stat-num">5+</span>
-                <span className="avatar-stat-label">Certs</span>
+                <span className="avatar-stat-num">422</span>
+                <span className="avatar-stat-label">LC Solved</span>
               </div>
               <div className="avatar-stat-divider" />
               <div className="avatar-stat">
@@ -126,9 +130,8 @@ function Skills() {
 
           {/* ── Right: Skills Panel ── */}
           <div className="skills-right">
-            {/* Category filter */}
             <div className="category-filter">
-              {categories.map((cat) => (
+              {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
                   className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
@@ -139,18 +142,17 @@ function Skills() {
               ))}
             </div>
 
-            {/* Skills grid */}
             <div className="skills-grid">
               {filteredSkills.map((skill, index) => (
                 <div
                   key={skill.name}
-                  className={`skill-card ${hoveredSkill === skill.name ? 'hovered' : ''}`}
-                  style={{
-                    animationDelay: `${index * 0.07}s`,
-                    '--skill-color': skill.color,
-                  } as React.CSSProperties}
-                  onMouseEnter={() => setHoveredSkill(skill.name)}
-                  onMouseLeave={() => setHoveredSkill(null)}
+                  className="skill-card"
+                  style={
+                    {
+                      animationDelay: `${index * 0.04}s`,
+                      '--skill-color': skill.color,
+                    } as React.CSSProperties
+                  }
                 >
                   <div className="skill-glow" style={{ background: skill.color }} />
 
@@ -161,7 +163,7 @@ function Skills() {
                       style={{
                         color: skill.color,
                         borderColor: skill.color + '44',
-                        background: skill.color + '15',
+                        background: skill.color + '16',
                       }}
                     >
                       {getLevelLabel(skill.level)}
@@ -170,21 +172,22 @@ function Skills() {
 
                   <h3 className="skill-name">{skill.name}</h3>
 
-                  {/* ── FIXED progress bar ── */}
                   <div className="skill-progress">
                     <div
                       className="skill-progress-bar"
                       style={{
                         width: barsAnimated ? `${skill.level}%` : '0%',
                         background: `linear-gradient(90deg, ${skill.color}88, ${skill.color})`,
-                        transition: `width 1.2s cubic-bezier(0.25, 1, 0.5, 1) ${index * 0.05}s`,
+                        transition: `width 1s cubic-bezier(0.22, 1, 0.36, 1) ${index * 0.03}s`,
                       }}
                     />
                   </div>
 
                   <div className="skill-meta">
                     <span className="skill-category-tag">{skill.category}</span>
-                    <span className="skill-pct" style={{ color: skill.color }}>{skill.level}%</span>
+                    <span className="skill-pct" style={{ color: skill.color }}>
+                      {skill.level}%
+                    </span>
                   </div>
                 </div>
               ))}
@@ -192,22 +195,47 @@ function Skills() {
           </div>
         </div>
 
-        {/* ── Summary cards ── */}
+        {/* ── Engineering Pillars ── */}
         <div className="skills-summary">
           {[
-            { icon: '💡', title: 'Problem Solving',  desc: 'Strong foundation in Data Structures & Algorithms', color: '#00d4ff' },
-            { icon: '🚀', title: 'Full Stack Dev',   desc: 'End-to-end web application development',           color: '#a855f7' },
-            { icon: '⛓️', title: 'Blockchain',        desc: 'Solidity, Ethereum, Ganache & dApp development',   color: '#f7931a' },
-            { icon: '🐧', title: 'Linux & DevOps',   desc: 'Red Hat certified system administration',           color: '#ee0000' },
+            {
+              icon: '🚀',
+              title: 'Full Stack Engineering',
+              desc: 'React, TypeScript, Node.js, Express & responsive UI systems built for speed',
+              color: '#38bdf8',
+            },
+            {
+              icon: '🗄️',
+              title: 'Backend & Databases',
+              desc: 'REST APIs, JWT auth, rate limiting, MongoDB, MySQL, Neo4j & Redis caching',
+              color: '#4ade80',
+            },
+            {
+              icon: '💡',
+              title: 'DSA & Algorithms',
+              desc: '422+ LeetCode solved, 155-day streak, AlgoUniversity DP Camp & 2× TA',
+              color: '#ffa116',
+            },
+            {
+              icon: '🐳',
+              title: 'DevOps & Web3',
+              desc: 'Docker Compose, Red Hat Linux (RH124), Solidity, Hardhat & IPFS dApps',
+              color: '#c084fc',
+            },
           ].map((s, i) => (
             <div
               key={s.title}
               className="summary-card"
-              style={{ animationDelay: `${0.2 + i * 0.15}s`, '--sum-color': s.color } as React.CSSProperties}
+              style={
+                {
+                  animationDelay: `${0.15 + i * 0.08}s`,
+                  '--sum-color': s.color,
+                } as React.CSSProperties
+              }
             >
               <div
                 className="summary-icon-wrap"
-                style={{ background: s.color + '18', border: `1px solid ${s.color}33` }}
+                style={{ background: s.color + '18', border: `1px solid ${s.color}38` }}
               >
                 <span className="summary-icon">{s.icon}</span>
               </div>

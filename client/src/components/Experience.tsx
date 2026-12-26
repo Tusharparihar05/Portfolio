@@ -1,5 +1,16 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
-import { GraduationCap, Briefcase, Award, X, ExternalLink, ChevronRight } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import {
+  GraduationCap,
+  Briefcase,
+  Award,
+  X,
+  ExternalLink,
+  ChevronRight,
+  Flame,
+  Trophy,
+  Calendar,
+  CheckCircle2,
+} from 'lucide-react';
 import '../styles/Experience.css';
 
 interface TimelineItem {
@@ -8,14 +19,14 @@ interface TimelineItem {
   organization: string;
   location: string;
   date: string;
+  current?: boolean;
   description: string[];
   icon: 'education' | 'experience' | 'achievement';
 }
 
 interface CertificationCard {
   id: string;
-  emoji: string;
-  avatar: string;
+  category: 'Certifications' | 'LeetCode Badges' | 'Hackathons & Events';
   title: string;
   issuer: string;
   date: string;
@@ -23,354 +34,480 @@ interface CertificationCard {
   color: string;
   fileType: 'pdf' | 'image';
   filePath: string;
+  thumbPath?: string;
   verifyUrl?: string;
+  avatarType?: string;
 }
+
+const TIMELINE: TimelineItem[] = [
+  {
+    type: 'experience',
+    title: 'Teaching Assistant — Design & Analysis of Algorithms',
+    organization: 'JK Lakshmipat University',
+    location: 'Jaipur, Rajasthan',
+    date: 'Jan 2026 – May 2026',
+    description: [
+      'Guided undergraduate students through algorithm design, complexity analysis, and problem-solving',
+      'Evaluated programming assignments and helped streamline course operations',
+    ],
+    icon: 'experience',
+  },
+  {
+    type: 'experience',
+    title: 'Teaching Assistant — Data Structures & Algorithms',
+    organization: 'JK Lakshmipat University',
+    location: 'Jaipur, Rajasthan',
+    date: 'Jul 2025 – Dec 2025',
+    description: [
+      'Supported students with data structure design, implementation, and debugging across lab assignments',
+      'Mentored peers on writing clean, optimal C++/Java solutions',
+    ],
+    icon: 'experience',
+  },
+  {
+    type: 'achievement',
+    title: 'GATE 2026 Qualified (CS & IT)',
+    organization: 'IIT Guwahati / NCB-GATE',
+    location: 'All India',
+    date: 'Feb 2026',
+    description: [
+      'GATE Score: 460 · All India Rank: 10929 among 211,020 candidates',
+      'Score card valid through 31st March 2029',
+    ],
+    icon: 'achievement',
+  },
+  {
+    type: 'education',
+    title: 'B.Tech in Computer Science & Engineering',
+    organization: 'JK Lakshmipat University',
+    location: 'Jaipur, Rajasthan',
+    date: '2023 – Expected Jul 2027',
+    description: [
+      'CGPA: 9.18 / 10 (University Honors List)',
+      'Core Focus: Full Stack Development, DSA, DBMS, OOP, Blockchain & Cloud Systems',
+    ],
+    icon: 'education',
+  },
+  {
+    type: 'education',
+    title: '12th Science (Senior Secondary)',
+    organization: 'Shivprakash Memorial School',
+    location: 'Silvassa',
+    date: 'May 2023',
+    description: [
+      'Percentage: 73%',
+      'Strong foundation in Mathematics, Physics, and Computer Science',
+    ],
+    icon: 'education',
+  },
+];
+
+const CERTIFICATIONS: CertificationCard[] = [
+  // Certifications & Academic Honors
+  {
+    id: 'algouniv-dp',
+    category: 'Certifications',
+    title: 'Dynamic Programming Camp',
+    issuer: 'AlgoUniversity (Codeforces Master)',
+    date: '2026',
+    badge: 'Matrix Exp & SQRT Decomp',
+    color: '#ef4444',
+    fileType: 'image',
+    filePath: '/certs/algouniversity-dp.png',
+    thumbPath: '/certs/algouniversity-dp.png',
+  },
+  {
+    id: 'redhat',
+    category: 'Certifications',
+    title: 'Red Hat System Administration I (RH124)',
+    issuer: 'Red Hat Academy · Ver 9.3',
+    date: 'Apr 2025',
+    badge: 'Verified Badge',
+    color: '#ee0000',
+    fileType: 'pdf',
+    filePath: '/RedHatSystemAdministrationIRH124-RHA-Ver.9.3_Badge20250419-27-7z3x0f.pdf',
+    verifyUrl: 'https://www.credly.com/go/tztAakDN',
+    avatarType: 'linux',
+  },
+  {
+    id: 'java-prog',
+    category: 'Certifications',
+    title: 'Programming using Java',
+    issuer: 'Infosys Springboard',
+    date: 'Sep 2025',
+    badge: 'Course Completion',
+    color: '#f59e0b',
+    fileType: 'pdf',
+    filePath: '/java_certification_1.pdf',
+    avatarType: 'java',
+  },
+  {
+    id: 'java-found',
+    category: 'Certifications',
+    title: 'Java Foundation Certification',
+    issuer: 'Infosys Springboard',
+    date: 'Oct 2025',
+    badge: 'Achievement',
+    color: '#38bdf8',
+    fileType: 'pdf',
+    filePath: '/java_certification_2.pdf',
+    avatarType: 'java',
+  },
+  {
+    id: 'gate',
+    category: 'Certifications',
+    title: 'GATE 2026 Score Card',
+    issuer: 'IIT Guwahati · NCB-GATE',
+    date: 'Feb 2026',
+    badge: 'AIR 10929 · Score 460',
+    color: '#a78bfa',
+    fileType: 'pdf',
+    filePath: '/Tushar_ScoreCard.pdf',
+    avatarType: 'gate',
+  },
+
+  // Hackathons & Cloud Events
+  {
+    id: 'adobe-hack',
+    category: 'Hackathons & Events',
+    title: 'Adobe University Hackathon',
+    issuer: 'Adobe · JKLU',
+    date: '2026',
+    badge: 'Participation',
+    color: '#f43f5e',
+    fileType: 'pdf',
+    filePath: '/certs/adobe-hackathon.pdf',
+    avatarType: 'adobe',
+  },
+  {
+    id: 'aws-summit',
+    category: 'Hackathons & Events',
+    title: 'AWS Summit India Online',
+    issuer: 'Amazon Web Services',
+    date: 'Jun 2026',
+    badge: 'Badge of Attendance',
+    color: '#fb923c',
+    fileType: 'pdf',
+    filePath: '/certs/aws-summit-2026.pdf',
+    avatarType: 'aws',
+  },
+
+  // LeetCode Milestone Badges
+  {
+    id: 'lc-annual',
+    category: 'LeetCode Badges',
+    title: 'Annual Badge 2026',
+    issuer: 'LeetCode',
+    date: 'Dec 2026',
+    badge: '314+ Active Days',
+    color: '#facc15',
+    fileType: 'image',
+    filePath: '/certs/annual-badge-2026.png',
+    thumbPath: '/certs/annual-badge-2026.png',
+  },
+  {
+    id: 'lc-200',
+    category: 'LeetCode Badges',
+    title: '200 Days Badge 2026',
+    issuer: 'LeetCode',
+    date: 'Sep 2026',
+    badge: '200+ Days Streak',
+    color: '#fb7185',
+    fileType: 'image',
+    filePath: '/certs/200-days-badge.png',
+    thumbPath: '/certs/200-days-badge.png',
+  },
+  {
+    id: 'lc-100',
+    category: 'LeetCode Badges',
+    title: '100 Days Badge 2026',
+    issuer: 'LeetCode',
+    date: 'May 2026',
+    badge: '100+ Days Streak',
+    color: '#f97316',
+    fileType: 'image',
+    filePath: '/certs/100-days-badge.png',
+    thumbPath: '/certs/100-days-badge.png',
+  },
+  {
+    id: 'lc-50',
+    category: 'LeetCode Badges',
+    title: '50 Days Badge 2026',
+    issuer: 'LeetCode',
+    date: 'Apr 2026',
+    badge: '50+ Days Streak',
+    color: '#ffa116',
+    fileType: 'image',
+    filePath: '/certs/50-days-badge.png',
+    thumbPath: '/certs/50-days-badge.png',
+  },
+
+  // LeetCode Monthly DCC Badges (Mar – Nov 2026)
+  {
+    id: 'lc-nov',
+    category: 'LeetCode Badges',
+    title: 'November DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Nov 2026',
+    badge: 'Animated Badge',
+    color: '#c084fc',
+    fileType: 'image',
+    filePath: '/certs/november-dcc.gif',
+    thumbPath: '/certs/november-dcc.gif',
+  },
+  {
+    id: 'lc-oct',
+    category: 'LeetCode Badges',
+    title: 'October DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Oct 2026',
+    badge: 'Daily Challenge',
+    color: '#f97316',
+    fileType: 'image',
+    filePath: '/certs/october-dcc.png',
+    thumbPath: '/certs/october-dcc.png',
+  },
+  {
+    id: 'lc-sep',
+    category: 'LeetCode Badges',
+    title: 'September DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Sep 2026',
+    badge: 'Daily Challenge',
+    color: '#2dd4bf',
+    fileType: 'image',
+    filePath: '/certs/september-dcc.png',
+    thumbPath: '/certs/september-dcc.png',
+  },
+  {
+    id: 'lc-aug',
+    category: 'LeetCode Badges',
+    title: 'August DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Aug 2026',
+    badge: 'Daily Challenge',
+    color: '#34d399',
+    fileType: 'image',
+    filePath: '/certs/august-dcc.png',
+    thumbPath: '/certs/august-dcc.png',
+  },
+  {
+    id: 'lc-jul',
+    category: 'LeetCode Badges',
+    title: 'July DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Jul 2026',
+    badge: 'Daily Challenge',
+    color: '#38bdf8',
+    fileType: 'image',
+    filePath: '/certs/july-dcc.png',
+    thumbPath: '/certs/july-dcc.png',
+  },
+  {
+    id: 'lc-jun',
+    category: 'LeetCode Badges',
+    title: 'June DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Jun 2026',
+    badge: 'Daily Challenge',
+    color: '#fbbf24',
+    fileType: 'image',
+    filePath: '/certs/june-dcc.png',
+    thumbPath: '/certs/june-dcc.png',
+  },
+  {
+    id: 'lc-may',
+    category: 'LeetCode Badges',
+    title: 'May DCC 2026',
+    issuer: 'LeetCode',
+    date: 'May 2026',
+    badge: 'Daily Challenge',
+    color: '#f59e0b',
+    fileType: 'image',
+    filePath: '/certs/may-dcc.png',
+    thumbPath: '/certs/may-dcc.png',
+  },
+  {
+    id: 'lc-apr',
+    category: 'LeetCode Badges',
+    title: 'April DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Apr 2026',
+    badge: 'Daily Challenge',
+    color: '#60a5fa',
+    fileType: 'image',
+    filePath: '/certs/april-dcc.png',
+    thumbPath: '/certs/april-dcc.png',
+  },
+  {
+    id: 'lc-mar',
+    category: 'LeetCode Badges',
+    title: 'March DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Mar 2026',
+    badge: 'Daily Challenge',
+    color: '#4ade80',
+    fileType: 'image',
+    filePath: '/certs/march-dcc.png',
+    thumbPath: '/certs/march-dcc.png',
+  },
+];
+
+const CERT_TABS: Array<'All' | CertificationCard['category']> = [
+  'All',
+  'Certifications',
+  'LeetCode Badges',
+  'Hackathons & Events',
+];
 
 function Experience() {
   const [isVisible, setIsVisible] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState<'All' | CertificationCard['category']>('All');
   const [activeCert, setActiveCert] = useState<CertificationCard | null>(null);
   const experienceRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const timelineItemsRef = useRef<(HTMLDivElement | null)[]>([]);
 
-  const timeline: TimelineItem[] = [
-    {
-      type: 'education',
-      title: 'Bachelor of Technology in Computer Science',
-      organization: 'JK Lakshmipat University',
-      location: 'Jaipur, Rajasthan',
-      date: 'Expected 07/2027',
-      description: [
-        'CGPA: 9.180 (Honours List)',
-        'Favourite Subjects: Data Structures, Algorithms, and Blockchain',
-       
-      ],
-      icon: 'education'
-    },
-    {
-      type: 'experience',
-      title: 'Teaching Assistant',
-      organization: 'JK Lakshmipat University',
-      location: 'Jaipur, Rajasthan',
-      date: '01/26 - 05/26',
-      description: [
-        'Provide support in design and analysis of algorithms course',
-        'Evaluate student performance and provide constructive feedback',
-        'Foster a collaborative learning environment'
-      ],
-      icon: 'experience'
-    },
-    {
-      type: 'education',
-      title: '12th Science',
-      organization: 'Shivprakash Memorial School',
-      location: 'Silvassa',
-      date: '05/2023',
-      description: [
-        'Percentage: 73%',
-        'Strong foundation in Mathematics, Physics, and Computer Science'
-      ],
-      icon: 'education'
-    },
-    {
-      type: 'achievement',
-      title: 'GATE 2026 Qualified',
-      organization: 'IIT Guwahati / NCB-GATE',
-      location: 'All India',
-      date: 'Feb 2026',
-      description: [
-        'GATE Score: 460 | AIR: 10929 in CS & IT',
-        'Marks: 39.37 / 100 out of 211,020 candidates',
-        'Score Card valid up to 31st March 2029'
-      ],
-      icon: 'achievement'
-    }
-  ];
+  const filteredCerts =
+    activeTab === 'All'
+      ? CERTIFICATIONS
+      : CERTIFICATIONS.filter((c) => c.category === activeTab);
 
-  // Certification cards — update filePath to match your public/ folder paths
-  const certifications: CertificationCard[] = [
-    {
-      id: 'java-prog',
-      emoji: '☕',
-      avatar: 'java',
-      title: 'Programming using Java',
-      issuer: 'Infosys Springboard',
-      date: 'Sep 2025',
-      badge: 'Course Completion',
-      color: '#f89820',
-      fileType: 'pdf',
-      filePath: '/java_certification_1.pdf',
-    },
-    {
-      id: 'java-found',
-      emoji: '🏅',
-      avatar: 'java2',
-      title: 'Java Foundation Certification',
-      issuer: 'Infosys Springboard',
-      date: 'Oct 2025',
-      badge: 'Achievement',
-      color: '#0077b6',
-      fileType: 'pdf',
-      filePath: '/java_certification_2.pdf',
-    },
-    {
-      id: 'redhat',
-      emoji: '🐧',
-      avatar: 'linux',
-      title: 'Red Hat System Administration I',
-      issuer: 'Red Hat Academy',
-      date: 'Apr 2025',
-      badge: 'RH124 · Ver 9.3',
-      color: '#ee0000',
-      fileType: 'pdf',
-      filePath: '/RedHatSystemAdministrationIRH124-RHA-Ver.9.3_Badge20250419-27-7z3x0f.pdf',
-      verifyUrl: 'https://www.credly.com/go/tztAakDN',
-    },
-    {
-      id: 'gate',
-      emoji: '🎓',
-      avatar: 'gate',
-      title: 'GATE 2026 Score Card',
-      issuer: 'IIT Guwahati · NCB-GATE',
-      date: 'Feb 2026',
-      badge: 'AIR 10929 · Score 460',
-      color: '#7c3aed',
-      fileType: 'pdf',
-      filePath: '/Tushar_ScoreCard.pdf',
-    },
-    {
-      id: 'leetcode-50',
-      emoji: '🔥',
-      avatar: 'leetcode',
-      title: 'LeetCode 50 Days Badge 2026',
-      issuer: 'LeetCode',
-      date: '2026',
-      badge: '50+ Days Streak',
-      color: '#ffa116',
-      fileType: 'image',
-      filePath: '/50 days Batch.png',
-    },
-    {
-      id: 'leetcode-dcc',
-      emoji: '📅',
-      avatar: 'dcc',
-      title: 'Daily Coding Challenge — March 2026',
-      issuer: 'LeetCode',
-      date: 'Mar 2026',
-      badge: 'DCC March',
-      color: '#22c55e',
-      fileType: 'image',
-      filePath: '/March DCC.png',
-    },
-    {
-      id: 'leetcode-dcc-apr',
-      emoji: '📅',
-      avatar: 'dcc',
-      title: 'Daily Coding Challenge — April 2026',
-      issuer: 'LeetCode',
-      date: 'Apr 2026',
-      badge: 'DCC April',
-      color: '#3b82f6',
-      fileType: 'image',
-      filePath: '/April DCC.png',
-    },
-    {
-      id: 'leetcode-dcc-may',
-      emoji: '📅',
-      avatar: 'dcc',
-      title: 'Daily Coding Challenge — May 2026',
-      issuer: 'LeetCode',
-      date: 'May 2026',
-      badge: 'DCC May',
-      color: '#f59e0b',
-      fileType: 'image',
-      filePath: '/May DCC.png',
-    },
-    {
-      id: 'leetcode-100',
-      emoji: '💯',
-      avatar: 'leetcode',
-      title: 'LeetCode 100 Days Badge 2026',
-      issuer: 'LeetCode',
-      date: '2026',
-      badge: '100+ Days Streak',
-      color: '#ef4444',
-      fileType: 'image',
-      filePath: '/100 days Batch.png',
-    },
-  ];
-
-  // Section visibility observer
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-      { threshold: 0.1 }
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.08 }
     );
     if (experienceRef.current) observer.observe(experienceRef.current);
-    return () => { if (experienceRef.current) observer.unobserve(experienceRef.current); };
+    return () => observer.disconnect();
   }, []);
 
-  // Progressive timeline scroll tracking
   useEffect(() => {
     const tl = timelineRef.current;
     if (!tl) return;
-
     const updateProgress = () => {
       const rect = tl.getBoundingClientRect();
-      const viewportHeight = window.innerHeight;
-      // How far the user has scrolled through the timeline
-      const scrolled = viewportHeight - rect.top;
-      const total = rect.height;
-      const progress = Math.min(Math.max(scrolled / total, 0), 1) * 100;
+      const scrolled = window.innerHeight * 0.85 - rect.top;
+      const progress = Math.min(Math.max(scrolled / rect.height, 0), 1) * 100;
       tl.style.setProperty('--timeline-progress', `${progress}%`);
     };
-
     window.addEventListener('scroll', updateProgress, { passive: true });
     window.addEventListener('resize', updateProgress, { passive: true });
-    updateProgress(); // initial
+    updateProgress();
     return () => {
       window.removeEventListener('scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
     };
   }, []);
 
-  // Per-item reveal observer
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-          }
+          if (entry.isIntersecting) entry.target.classList.add('revealed');
         });
       },
-      { threshold: 0.2, rootMargin: '0px 0px -60px 0px' }
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' }
     );
-
     timelineItemsRef.current.forEach((item) => {
       if (item) observer.observe(item);
     });
-
     return () => observer.disconnect();
   }, []);
 
-  // Lock body scroll when modal open
   useEffect(() => {
-    document.body.style.overflow = modalOpen ? 'hidden' : '';
-    return () => { document.body.style.overflow = ''; };
-  }, [modalOpen]);
-
-  const openModal = (cert: CertificationCard) => {
-    setActiveCert(cert);
-    setModalOpen(true);
-  };
-
-  const closeModal = () => {
-    setModalOpen(false);
-    setTimeout(() => setActiveCert(null), 300);
-  };
+    document.body.style.overflow = activeCert ? 'hidden' : '';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveCert(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [activeCert]);
 
   const getIcon = (iconType: string) => {
     switch (iconType) {
-      case 'education': return <GraduationCap size={22} />;
-      case 'experience': return <Briefcase size={22} />;
-      case 'achievement': return <Award size={22} />;
-      default: return <GraduationCap size={22} />;
+      case 'experience':
+        return <Briefcase size={20} />;
+      case 'achievement':
+        return <Award size={20} />;
+      default:
+        return <GraduationCap size={20} />;
     }
   };
 
-  // SVG Avatars for each cert type
-  const getAvatar = (type: string, color: string) => {
-    switch (type) {
-      case 'java':
-      case 'java2':
-        return (
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" className="cert-avatar-svg">
-            <circle cx="40" cy="40" r="38" fill={color + '22'} stroke={color} strokeWidth="2"/>
-            <text x="40" y="28" textAnchor="middle" fontSize="11" fill={color} fontWeight="700" fontFamily="monospace">INFOSYS</text>
-            <rect x="20" y="33" width="40" height="3" rx="1.5" fill={color + '55'}/>
-            <text x="40" y="52" textAnchor="middle" fontSize="22" fill={color}>☕</text>
-            <text x="40" y="66" textAnchor="middle" fontSize="9" fill={color + 'cc'} fontFamily="monospace">SPRINGBOARD</text>
-          </svg>
-        );
-      case 'linux':
-        return (
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" className="cert-avatar-svg">
-            <circle cx="40" cy="40" r="38" fill="#ee000015" stroke="#ee0000" strokeWidth="2"/>
-            {/* Fedora-hat shape */}
-            <ellipse cx="40" cy="55" rx="22" ry="6" fill="#ee0000" opacity="0.7"/>
-            <ellipse cx="40" cy="49" rx="14" ry="12" fill="#cc0000"/>
-            {/* Red Hat logo circle */}
-            <circle cx="40" cy="46" r="9" fill="#ee0000"/>
-            <text x="40" y="50" textAnchor="middle" fontSize="10" fill="white" fontWeight="900">RH</text>
-            <text x="40" y="70" textAnchor="middle" fontSize="8" fill="#ee0000cc" fontFamily="monospace">RED HAT</text>
-          </svg>
-        );
-      case 'gate':
-        return (
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" className="cert-avatar-svg">
-            <circle cx="40" cy="40" r="38" fill="#7c3aed15" stroke="#7c3aed" strokeWidth="2"/>
-            {/* Graduation cap */}
-            <polygon points="40,18 62,28 40,38 18,28" fill="#7c3aed" opacity="0.9"/>
-            <rect x="56" y="28" width="3" height="14" rx="1.5" fill="#7c3aed"/>
-            <ellipse cx="57.5" cy="43" rx="4" ry="3" fill="#a78bfa"/>
-            <rect x="34" y="38" width="12" height="10" rx="2" fill="#7c3aed" opacity="0.7"/>
-            <text x="40" y="64" textAnchor="middle" fontSize="9" fill="#a78bfa" fontWeight="700" fontFamily="monospace">GATE 2026</text>
-            <text x="40" y="73" textAnchor="middle" fontSize="7.5" fill="#7c3aedaa" fontFamily="monospace">IIT GUWAHATI</text>
-          </svg>
-        );
-      case 'leetcode':
-        return (
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" className="cert-avatar-svg">
-            <circle cx="40" cy="40" r="38" fill={color + '15'} stroke={color} strokeWidth="2"/>
-            {/* Flame */}
-            <path d="M40 20 C36 28 30 32 32 42 C34 50 40 54 40 54 C40 54 46 50 48 42 C50 32 44 28 40 20Z" fill={color} opacity="0.9"/>
-            <path d="M40 32 C38 36 36 38 37 43 C38 47 40 49 40 49 C40 49 42 47 43 43 C44 38 42 36 40 32Z" fill="#fff" opacity="0.5"/>
-            <text x="40" y="67" textAnchor="middle" fontSize="9" fill={color} fontWeight="700" fontFamily="monospace">LEETCODE</text>
-            <text x="40" y="76" textAnchor="middle" fontSize="7.5" fill={color + 'aa'} fontFamily="monospace">STREAK 🔥</text>
-          </svg>
-        );
-      case 'dcc':
-        return (
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" className="cert-avatar-svg">
-            <circle cx="40" cy="40" r="38" fill={color + '15'} stroke={color} strokeWidth="2"/>
-            {/* Hexagon badge */}
-            <polygon points="40,20 55,29 55,47 40,56 25,47 25,29" fill={color} opacity="0.8"/>
-            <polygon points="40,25 51,31 51,45 40,51 29,45 29,31" fill={color} opacity="0.35"/>
-            <text x="40" y="38" textAnchor="middle" fontSize="8" fill="white" fontWeight="700" fontFamily="monospace">DCC</text>
-            <text x="40" y="48" textAnchor="middle" fontSize="7" fill="white" opacity="0.85" fontFamily="monospace">2026</text>
-            <text x="40" y="68" textAnchor="middle" fontSize="8" fill={color} fontWeight="700" fontFamily="monospace">LEETCODE</text>
-          </svg>
-        );
-      default:
-        return (
-          <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" className="cert-avatar-svg">
-            <circle cx="40" cy="40" r="38" fill={color + '22'} stroke={color} strokeWidth="2"/>
-            <text x="40" y="48" textAnchor="middle" fontSize="32">🏆</text>
-          </svg>
-        );
+  const renderBadgeIcon = (cert: CertificationCard) => {
+    if (cert.thumbPath) {
+      return (
+        <div className="cert-thumb-wrap">
+          <img src={cert.thumbPath} alt={cert.title} className="cert-thumb-img" loading="lazy" />
+        </div>
+      );
     }
+
+    const labelMap: Record<string, string> = {
+      linux: 'RH124',
+      java: 'JAVA',
+      gate: 'GATE',
+      adobe: 'ADOBE',
+      aws: 'AWS',
+    };
+    const glyphMap: Record<string, string> = {
+      linux: '🐧',
+      java: '☕',
+      gate: '🎓',
+      adobe: '🅰️',
+      aws: '☁️',
+    };
+    const key = cert.avatarType || 'gate';
+
+    return (
+      <div
+        className="cert-icon-circle"
+        style={{
+          borderColor: cert.color,
+          background: cert.color + '18',
+          color: cert.color,
+        }}
+      >
+        <span className="cert-icon-emoji">{glyphMap[key]}</span>
+        <span className="cert-icon-label">{labelMap[key]}</span>
+      </div>
+    );
   };
 
   return (
     <div className={`experience ${isVisible ? 'visible' : ''}`} ref={experienceRef}>
       <div className="experience-container">
-        <h2 className="section-title">Education & Experience</h2>
-        <p className="experience-subtitle">My journey so far</p>
+        <div className="section-header-center">
+          <span className="section-eyebrow">04 · Career &amp; Credentials</span>
+          <h2 className="section-title">Experience, Education &amp; Badges</h2>
+          <p className="experience-subtitle">
+            My engineering journey, teaching experience, competitive programming milestones, and verified certificates
+          </p>
+        </div>
 
+        {/* ── Timeline ── */}
         <div className="timeline" ref={timelineRef}>
-          {timeline.map((item, index) => (
+          {TIMELINE.map((item, index) => (
             <div
-              key={index}
-              ref={(el) => { timelineItemsRef.current[index] = el; }}
+              key={`${item.title}-${index}`}
+              ref={(el) => {
+                timelineItemsRef.current[index] = el;
+              }}
               className={`timeline-item ${item.type}`}
-              style={{ transitionDelay: `${index * 0.1}s` }}
             >
               <div className="timeline-icon">{getIcon(item.icon)}</div>
-              <div className="timeline-content">
+              <div className={`timeline-content ${item.current ? 'timeline-content--current' : ''}`}>
                 <div className="timeline-header">
-                  <h3 className="timeline-title">{item.title}</h3>
+                  <div>
+                    {item.current && <span className="current-pill">● Current</span>}
+                    <h3 className="timeline-title">{item.title}</h3>
+                  </div>
                   <span className="timeline-date">{item.date}</span>
                 </div>
                 <div className="timeline-organization">
@@ -387,30 +524,126 @@ function Experience() {
           ))}
         </div>
 
-        {/* ── Certifications Grid ── */}
+        {/* ── LeetCode Live Showcase Banner ── */}
+        <div className="leetcode-banner">
+          <div className="lc-banner-head">
+            <div>
+              <span className="lc-tag">
+                <Flame size={14} /> LeetCode 2026 Highlights
+              </span>
+              <h3>Consistent Algorithmic Problem Solving</h3>
+              <p>
+                9 consecutive Daily Coding Challenge badges (Mar–Nov 2026), Annual Badge 2026,
+                plus 50, 100 &amp; 200 Days streak medals.
+              </p>
+            </div>
+            <a
+              href="https://leetcode.com/u/tusharparihar45/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="lc-profile-btn"
+            >
+              <span>@tusharparihar45</span>
+              <ExternalLink size={15} />
+            </a>
+          </div>
+
+          <div className="lc-stats-grid">
+            <div className="lc-stat-box lc-stat-box--total">
+              <CheckCircle2 size={20} />
+              <strong>422</strong>
+              <span>Problems Solved</span>
+            </div>
+            <div className="lc-stat-box lc-stat-box--easy">
+              <span className="lc-dot easy" />
+              <strong>136</strong>
+              <span>Easy</span>
+            </div>
+            <div className="lc-stat-box lc-stat-box--med">
+              <span className="lc-dot med" />
+              <strong>206</strong>
+              <span>Medium</span>
+            </div>
+            <div className="lc-stat-box lc-stat-box--hard">
+              <span className="lc-dot hard" />
+              <strong>80</strong>
+              <span>Hard</span>
+            </div>
+            <div className="lc-stat-box">
+              <Flame size={20} color="#ffa116" />
+              <strong>155d</strong>
+              <span>Max Streak</span>
+            </div>
+            <div className="lc-stat-box">
+              <Calendar size={20} color="#38bdf8" />
+              <strong>314</strong>
+              <span>Active Days</span>
+            </div>
+            <div className="lc-stat-box">
+              <Trophy size={20} color="#facc15" />
+              <strong>13</strong>
+              <span>Badges Earned</span>
+            </div>
+          </div>
+
+          <div className="lc-progress-strip" aria-label="Problem difficulty breakdown">
+            <div className="lc-bar easy" style={{ width: `${(136 / 422) * 100}%` }} title="Easy: 136" />
+            <div className="lc-bar med" style={{ width: `${(206 / 422) * 100}%` }} title="Medium: 206" />
+            <div className="lc-bar hard" style={{ width: `${(80 / 422) * 100}%` }} title="Hard: 80" />
+          </div>
+        </div>
+
+        {/* ── Filterable Certifications & Badges ── */}
         <div className="certifications">
-          <h3 className="certifications-title">Certifications & Achievements</h3>
-          <p className="certifications-sub">Click any card to view the certificate</p>
+          <div className="section-header-center">
+            <h3 className="certifications-title">Certifications, Hackathons &amp; LeetCode Badges</h3>
+            <p className="certifications-sub">Click any card to preview the original certificate or badge</p>
+          </div>
+
+          <div className="cert-tabs">
+            {CERT_TABS.map((tab) => (
+              <button
+                key={tab}
+                className={`filter-btn ${activeTab === tab ? 'active' : ''}`}
+                onClick={() => setActiveTab(tab)}
+              >
+                {tab}
+                <span className="filter-count">
+                  {tab === 'All'
+                    ? CERTIFICATIONS.length
+                    : CERTIFICATIONS.filter((c) => c.category === tab).length}
+                </span>
+              </button>
+            ))}
+          </div>
 
           <div className="certifications-grid">
-            {certifications.map((cert, i) => (
+            {filteredCerts.map((cert, i) => (
               <button
                 key={cert.id}
                 className="certification-card"
-                style={{ animationDelay: `${i * 0.1}s`, '--cert-color': cert.color } as React.CSSProperties}
-                onClick={() => openModal(cert)}
-                aria-label={`View ${cert.title} certificate`}
+                style={
+                  {
+                    animationDelay: `${Math.min(i * 0.04, 0.4)}s`,
+                    '--cert-color': cert.color,
+                  } as React.CSSProperties
+                }
+                onClick={() => setActiveCert(cert)}
+                aria-label={`View ${cert.title}`}
               >
-                {/* Glow blob */}
                 <div className="cert-glow" style={{ background: cert.color }} />
 
-                {/* Avatar */}
-                <div className="cert-avatar">
-                  {getAvatar(cert.avatar, cert.color)}
-                </div>
+                {renderBadgeIcon(cert)}
 
                 <div className="cert-body">
-                  <div className="cert-badge" style={{ background: cert.color + '22', color: cert.color, borderColor: cert.color + '55' }}>
+                  <div
+                    className="cert-badge"
+                    style={{
+                      background: cert.color + '1c',
+                      color: cert.color,
+                      borderColor: cert.color + '50',
+                    }}
+                  >
                     {cert.badge}
                   </div>
                   <h4 className="cert-title">{cert.title}</h4>
@@ -419,7 +652,7 @@ function Experience() {
                 </div>
 
                 <div className="cert-cta" style={{ color: cert.color }}>
-                  <span>View Certificate</span>
+                  <span>Preview</span>
                   <ChevronRight size={14} />
                 </div>
               </button>
@@ -428,19 +661,17 @@ function Experience() {
         </div>
       </div>
 
-      {/* ── Modal ── */}
-      {modalOpen && activeCert && (
-        <div className="cert-modal-overlay" onClick={closeModal}>
-          <div className="cert-modal" onClick={e => e.stopPropagation()}>
-            {/* Modal Header */}
-            <div className="cert-modal-header" style={{ borderBottom: `2px solid ${activeCert.color}33` }}>
+      {/* ── Certificate Modal ── */}
+      {activeCert && (
+        <div className="cert-modal-overlay" onClick={() => setActiveCert(null)}>
+          <div className="cert-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="cert-modal-header" style={{ borderBottom: `1px solid ${activeCert.color}44` }}>
               <div className="cert-modal-title-group">
-                <div className="cert-modal-avatar">
-                  {getAvatar(activeCert.avatar, activeCert.color)}
-                </div>
                 <div>
                   <h3 style={{ color: activeCert.color }}>{activeCert.title}</h3>
-                  <p>{activeCert.issuer} · {activeCert.date}</p>
+                  <p>
+                    {activeCert.issuer} · {activeCert.date}
+                  </p>
                 </div>
               </div>
               <div className="cert-modal-actions">
@@ -452,16 +683,28 @@ function Experience() {
                     className="cert-verify-btn"
                     style={{ borderColor: activeCert.color, color: activeCert.color }}
                   >
-                    <ExternalLink size={14} /> Verify
+                    <ExternalLink size={14} /> Verify Credential
                   </a>
                 )}
-                <button className="cert-modal-close" onClick={closeModal} aria-label="Close">
+                <a
+                  href={activeCert.filePath}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cert-verify-btn"
+                  style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-primary)' }}
+                >
+                  Open File
+                </a>
+                <button
+                  className="cert-modal-close"
+                  onClick={() => setActiveCert(null)}
+                  aria-label="Close modal"
+                >
                   <X size={20} />
                 </button>
               </div>
             </div>
 
-            {/* Modal Body */}
             <div className="cert-modal-body">
               {activeCert.fileType === 'pdf' ? (
                 <iframe

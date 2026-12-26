@@ -2,48 +2,52 @@ import { useEffect, useRef, useState } from 'react';
 import '../styles/About.css';
 
 const images = [
-  { src: '/my_photo.jpeg',   label: 'Udaipur, Rajasthan' },
+  { src: '/my_photo.jpeg', label: 'Udaipur, Rajasthan' },
   { src: '/assets/image1.png', label: 'Illustrated · Lake Palace' },
-  { src: '/image_my.png',    label: 'Night Mode ' },
+  { src: '/image_my.png', label: 'Night Mode · Developer' },
   { src: '/assets/image2.png', label: 'Coder · Lake Palace' },
 ];
 
 function About() {
-  const [isVisible, setIsVisible]   = useState(false);
-  const [current,   setCurrent]     = useState(0);
-  const [prev,      setPrev]        = useState<number | null>(null);
-  const [fading,    setFading]      = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const [current, setCurrent] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const [fading, setFading] = useState(false);
+  const [paused, setPaused] = useState(false);
   const aboutRef = useRef<HTMLDivElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  /* ── IntersectionObserver ── */
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
-      { threshold: 0.3 }
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.2 }
     );
     if (aboutRef.current) observer.observe(aboutRef.current);
-    return () => { if (aboutRef.current) observer.unobserve(aboutRef.current); };
+    return () => observer.disconnect();
   }, []);
 
-  /* ── Auto-cycle every 3.5 s ── */
   const goTo = (next: number) => {
-    if (fading) return;
+    if (fading || next === current) return;
     setPrev(current);
     setFading(true);
     setTimeout(() => {
       setCurrent(next);
       setPrev(null);
       setFading(false);
-    }, 700); // matches CSS transition
+    }, 650);
   };
 
   useEffect(() => {
+    if (paused) return;
     timerRef.current = setTimeout(() => {
       goTo((current + 1) % images.length);
-    }, 3500);
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-  }, [current, fading]);
+    }, 3800);
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+    };
+  }, [current, fading, paused]);
 
   const handleDot = (i: number) => {
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -53,14 +57,19 @@ function About() {
   return (
     <div className={`about ${isVisible ? 'visible' : ''}`} ref={aboutRef}>
       <div className="about-container">
-        <h2 className="section-title">About Me</h2>
-        <div className="about-content">
+        <div className="section-header-center">
+          <span className="section-eyebrow">01 · Get to know me</span>
+          <h2 className="section-title">About Me</h2>
+        </div>
 
+        <div className="about-content">
           {/* ── Slideshow ── */}
           <div className="about-image">
-            <div className="slideshow-wrapper">
-
-              {/* outgoing image fades out */}
+            <div
+              className="slideshow-wrapper"
+              onMouseEnter={() => setPaused(true)}
+              onMouseLeave={() => setPaused(false)}
+            >
               {prev !== null && (
                 <img
                   key={`prev-${prev}`}
@@ -70,7 +79,6 @@ function About() {
                 />
               )}
 
-              {/* current image fades in */}
               <img
                 key={`cur-${current}`}
                 src={images[current].src}
@@ -78,13 +86,9 @@ function About() {
                 className={`slide slide--in ${fading ? 'slide--in-start' : ''}`}
               />
 
-              {/* accent border that morphs */}
               <div className="image-border" />
-
-              {/* caption pill */}
               <div className="slide-caption">{images[current].label}</div>
 
-              {/* dot indicators */}
               <div className="slide-dots">
                 {images.map((_, i) => (
                   <button
@@ -100,71 +104,71 @@ function About() {
 
           {/* ── Text ── */}
           <div className="about-text">
-            <h3>Hello! I'm Tushar Parihar</h3>
+            <h3>
+              Building <span className="text-gradient">end-to-end products</span> that scale cleanly.
+            </h3>
             <p className="about-bio">
-              A passionate 3rd-year B.Tech Computer Science student at JK Lakshmipat University, Jaipur.
-              With a strong CGPA of 9.180, I'm deeply interested in problem-solving, data-driven systems,
-              and building scalable software solutions.
+              I&apos;m a final-year B.Tech Computer Science student at <strong>JK Lakshmipat University, Jaipur</strong> (CGPA <strong>9.18/10</strong>, Honors List)
+              focused on <strong>Full Stack Development</strong>. I specialize in turning complex ideas into fast, resilient web
+              applications across the entire stack — from responsive React/TypeScript interfaces to Node.js, Express, MongoDB, Redis, Neo4j, and containerized deployments.
             </p>
 
             <div className="about-details">
               <div className="detail-item">
-                <span className="detail-icon">📍</span>
+                <span className="detail-icon">💻</span>
                 <div>
-                  <h4>Location</h4>
-                  <p>Jaipur, Rajasthan</p>
+                  <h4>Focus</h4>
+                  <p>Full Stack Web Development</p>
                 </div>
               </div>
               <div className="detail-item">
                 <span className="detail-icon">🎓</span>
                 <div>
                   <h4>Education</h4>
-                  <p>B.Tech in Computer Science</p>
+                  <p>B.Tech CSE · JKLU (2023–2027)</p>
                 </div>
               </div>
               <div className="detail-item">
-                <span className="detail-icon">💼</span>
+                <span className="detail-icon">🧑‍🏫</span>
                 <div>
-                  <h4>Current Role</h4>
-                  <p>Teaching Assistant</p>
+                  <h4>Teaching Assistant</h4>
+                  <p>DSA &amp; Algorithms (2 Semesters)</p>
                 </div>
               </div>
               <div className="detail-item">
                 <span className="detail-icon">🎯</span>
                 <div>
-                  <h4>GATE 2026</h4>
-                  <p>Score 460 · AIR 10929</p>
+                  <h4>GATE 2026 Qualified</h4>
+                  <p>Score 460 · AIR 10929 (CS &amp; IT)</p>
                 </div>
               </div>
             </div>
 
             <p className="about-passion">
-              I specialize in building practical solutions through projects involving blockchain technology,
-              full-stack web development, and machine learning. My experience includes developing decentralized
-              applications like Edulocker, land registry systems, and college LMS platforms. I'm constantly
-              learning and seeking opportunities to contribute and grow as a Software Development Engineer.
+              Beyond shipping full-stack apps like <strong>SwarmSec</strong>, <strong>VidyaBot</strong>, <strong>MediChain</strong>, <strong>LMS System</strong>, and <strong>CampusFind</strong>,
+              I&apos;m deeply passionate about algorithmic problem solving — maintaining a <strong>155-day LeetCode streak</strong> with <strong>314 active days</strong> in 2026
+              and earning <strong>13 badges</strong> including the Annual Badge 2026 and 9 consecutive Daily Coding Challenge medals.
             </p>
 
             <div className="about-stats">
               <div className="stat-card">
-                <h3>9.180</h3>
+                <h3>9.18</h3>
                 <p>CGPA</p>
               </div>
               <div className="stat-card">
-                <h3>4+</h3>
+                <h3>422+</h3>
+                <p>LeetCode</p>
+              </div>
+              <div className="stat-card">
+                <h3>7+</h3>
                 <p>Projects</p>
               </div>
               <div className="stat-card">
-                <h3>460</h3>
-                <p>GATE Score</p>
-              </div>
-              <div className="stat-card">
-                <h3>15+</h3>
-                <p>Technologies</p>
+                <h3>19+</h3>
+                <p>Certs &amp; Badges</p>
               </div>
             </div>
           </div>
-
         </div>
       </div>
     </div>
