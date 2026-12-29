@@ -21,14 +21,15 @@ const PROJECTS: Project[] = [
   {
     title: 'SwarmSec — Multi-Agent Cloud Security',
     description:
-      'Autonomous multi-agent cybersecurity system protecting Docker container networks in real time. Orchestrates 6 specialized AI agents (Detection, Graph Context, Remediation, Sandbox Verification, Deployment, Mongo Logger) across Suricata IDS, Groq LLM, Neo4j blast-radius topology, Redis pub/sub, and MongoDB audit logs — achieving a 95% sandbox pass rate across 40 verified incidents.',
-    techStack: ['Python', 'Docker', 'Neo4j', 'Redis', 'MongoDB', 'Suricata', 'Groq LLM', 'Streamlit'],
+      'Autonomous multi-agent cybersecurity platform protecting Docker container networks in real time. Orchestrates 6 specialized AI agents (Detection, Graph Context, Remediation, Sandbox Verification, Deployment, Mongo Logger) across Suricata IDS, OpenAI/Groq LLMs with RAG Company Memory, Neo4j blast-radius topology, Redis pub/sub, and MongoDB audit logs — achieving a 95% sandbox pass rate across 40 verified incidents, plus a live interactive React web console.',
+    techStack: ['React', 'TypeScript', 'Python', 'Docker', 'Neo4j', 'Redis', 'MongoDB', 'Suricata'],
     githubLink: 'https://github.com/Tusharparihar05/swarmsec',
+    liveLink: 'https://web-self-gamma-81.vercel.app/',
     category: 'AI & Cloud',
     image: '/assets/swarmsec.svg',
-    status: 'major',
+    status: 'deployed',
     featured: true,
-    highlights: ['6 AI Agents', '95% Sandbox Pass', 'Neo4j Graph', 'Auto-Remediation'],
+    highlights: ['Live on Vercel', '6 AI Agents', '95% Sandbox Pass', 'RAG Memory'],
   },
   {
     title: 'VidyaBot — AI Learning Portal',
