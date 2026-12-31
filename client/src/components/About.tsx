@@ -145,9 +145,9 @@ function About() {
             </div>
 
             <p className="about-passion">
-              Beyond shipping full-stack apps like <strong>SwarmSec</strong>, <strong>VidyaBot</strong>, <strong>MediChain</strong>, <strong>LMS System</strong>, and <strong>CampusFind</strong>,
-              I&apos;m deeply passionate about algorithmic problem solving — maintaining a <strong>155-day LeetCode streak</strong> with <strong>314 active days</strong> in 2026
-              and earning <strong>13 badges</strong> including the Annual Badge 2026 and 9 consecutive Daily Coding Challenge medals.
+              Beyond shipping full-stack apps like <strong>SwarmSec</strong>, <strong>VidyaBot</strong>, <strong>MediChain</strong>, <strong>Land Registry</strong>, <strong>LMS System</strong>, and <strong>CampusFind</strong>,
+              I&apos;m deeply passionate about algorithmic problem solving — maintaining a <strong>155-day LeetCode streak</strong> with <strong>319 active days</strong> in 2026
+              and earning <strong>14 badges</strong> including the Annual Badge 2026 and 10 consecutive Daily Coding Challenge medals (Mar–Dec 2026).
             </p>
 
             <div className="about-stats">
@@ -156,7 +156,7 @@ function About() {
                 <p>CGPA</p>
               </div>
               <div className="stat-card">
-                <h3>422+</h3>
+                <h3>427+</h3>
                 <p>LeetCode</p>
               </div>
               <div className="stat-card">
@@ -164,7 +164,7 @@ function About() {
                 <p>Projects</p>
               </div>
               <div className="stat-card">
-                <h3>19+</h3>
+                <h3>20+</h3>
                 <p>Certs &amp; Badges</p>
               </div>
             </div>

@@ -6,7 +6,7 @@ const ROLES = [
   'Full Stack Developer',
   'MERN & TypeScript Engineer',
   'Backend & API Architect',
-  '422+ LeetCode Problem Solver',
+  '427+ LeetCode Problem Solver',
   'Web3 & AI Builder',
 ];
 
@@ -99,13 +99,13 @@ function Hero() {
           <p className="description">
             Final-year B.Tech Computer Science student at JKLU (<strong>9.18 CGPA</strong>) crafting
             scalable full-stack web apps with <strong>React, TypeScript, Node.js, Express, MongoDB &amp; Redis</strong>.
-            Strong DSA foundations with <strong>422+ LeetCode</strong> problems solved &amp; <strong>13 badges</strong> earned.
+            Strong DSA foundations with <strong>427+ LeetCode</strong> problems solved &amp; <strong>14 badges</strong> earned.
           </p>
 
           {/* Compact Quick Metrics */}
           <div className="hero-metrics">
             <div className="hero-metric">
-              <span className="hero-metric-val">422+</span>
+              <span className="hero-metric-val">427+</span>
               <span className="hero-metric-lbl">LeetCode Solved</span>
             </div>
             <div className="hero-metric-sep" />
@@ -120,7 +120,7 @@ function Hero() {
             </div>
             <div className="hero-metric-sep" />
             <div className="hero-metric">
-              <span className="hero-metric-val">13</span>
+              <span className="hero-metric-val">14</span>
               <span className="hero-metric-lbl">LC Badges</span>
             </div>
           </div>

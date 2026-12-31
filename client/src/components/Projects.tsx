@@ -73,13 +73,15 @@ const PROJECTS: Project[] = [
   {
     title: 'Blockchain Land Registry',
     description:
-      'Decentralized land registry on Polygon enabling GPS + IPFS document hashing, smart contract escrow for atomic ownership transfers, immutable title history, on-chain dispute resolution, OpenStreetMap integration, and a searchable land marketplace.',
-    techStack: ['React', 'Polygon', 'Solidity', 'Web3.js', 'IPFS', 'Hardhat', 'OpenZeppelin'],
+      'Live decentralized land registry deployed on Polygon Amoy enabling wallet-less title verification, scannable QR verification certificates, duplicate-plot & deed-hash fraud guards, client-side PDF digital-signature forensics & OCR (English + Hindi), Pinata V3 IPFS storage, smart contract escrow, immutable ownership history, and OpenStreetMap search.',
+    techStack: ['React', 'Polygon', 'Solidity', 'Ethers.js', 'IPFS', 'Hardhat', 'OpenZeppelin'],
     githubLink: 'https://github.com/Tusharparihar05/land-registry-web3',
+    liveLink: 'https://land-registry-web3.vercel.app',
     category: 'Blockchain',
     image: '/assets/land-registry.svg',
-    status: 'academic',
-    highlights: ['Polygon Network', 'Smart Contract Escrow', 'OpenStreetMap'],
+    status: 'deployed',
+    featured: true,
+    highlights: ['Live on Vercel', 'Polygon Amoy', 'QR Certificates', 'PDF Forensics & OCR'],
   },
   {
     title: 'EduLocker — Document Vault',

@@ -199,7 +199,7 @@ const CERTIFICATIONS: CertificationCard[] = [
     title: 'Annual Badge 2026',
     issuer: 'LeetCode',
     date: 'Dec 2026',
-    badge: '314+ Active Days',
+    badge: '319+ Active Days',
     color: '#facc15',
     fileType: 'image',
     filePath: '/certs/annual-badge-2026.png',
@@ -242,7 +242,19 @@ const CERTIFICATIONS: CertificationCard[] = [
     thumbPath: '/certs/50-days-badge.png',
   },
 
-  // LeetCode Monthly DCC Badges (Mar – Nov 2026)
+  // LeetCode Monthly DCC Badges (Mar – Dec 2026)
+  {
+    id: 'lc-dec',
+    category: 'LeetCode Badges',
+    title: 'December DCC 2026',
+    issuer: 'LeetCode',
+    date: 'Dec 2026',
+    badge: 'Daily Challenge',
+    color: '#f43f5e',
+    fileType: 'image',
+    filePath: '/certs/december-dcc.png',
+    thumbPath: '/certs/december-dcc.png',
+  },
   {
     id: 'lc-nov',
     category: 'LeetCode Badges',
@@ -533,7 +545,7 @@ function Experience() {
               </span>
               <h3>Consistent Algorithmic Problem Solving</h3>
               <p>
-                9 consecutive Daily Coding Challenge badges (Mar–Nov 2026), Annual Badge 2026,
+                10 consecutive Daily Coding Challenge badges (Mar–Dec 2026), Annual Badge 2026,
                 plus 50, 100 &amp; 200 Days streak medals.
               </p>
             </div>
@@ -551,22 +563,22 @@ function Experience() {
           <div className="lc-stats-grid">
             <div className="lc-stat-box lc-stat-box--total">
               <CheckCircle2 size={20} />
-              <strong>422</strong>
+              <strong>427</strong>
               <span>Problems Solved</span>
             </div>
             <div className="lc-stat-box lc-stat-box--easy">
               <span className="lc-dot easy" />
-              <strong>136</strong>
+              <strong>139</strong>
               <span>Easy</span>
             </div>
             <div className="lc-stat-box lc-stat-box--med">
               <span className="lc-dot med" />
-              <strong>206</strong>
+              <strong>207</strong>
               <span>Medium</span>
             </div>
             <div className="lc-stat-box lc-stat-box--hard">
               <span className="lc-dot hard" />
-              <strong>80</strong>
+              <strong>81</strong>
               <span>Hard</span>
             </div>
             <div className="lc-stat-box">
@@ -576,20 +588,20 @@ function Experience() {
             </div>
             <div className="lc-stat-box">
               <Calendar size={20} color="#38bdf8" />
-              <strong>314</strong>
+              <strong>319</strong>
               <span>Active Days</span>
             </div>
             <div className="lc-stat-box">
               <Trophy size={20} color="#facc15" />
-              <strong>13</strong>
+              <strong>14</strong>
               <span>Badges Earned</span>
             </div>
           </div>
 
           <div className="lc-progress-strip" aria-label="Problem difficulty breakdown">
-            <div className="lc-bar easy" style={{ width: `${(136 / 422) * 100}%` }} title="Easy: 136" />
-            <div className="lc-bar med" style={{ width: `${(206 / 422) * 100}%` }} title="Medium: 206" />
-            <div className="lc-bar hard" style={{ width: `${(80 / 422) * 100}%` }} title="Hard: 80" />
+            <div className="lc-bar easy" style={{ width: `${(139 / 427) * 100}%` }} title="Easy: 139" />
+            <div className="lc-bar med" style={{ width: `${(207 / 427) * 100}%` }} title="Medium: 207" />
+            <div className="lc-bar hard" style={{ width: `${(81 / 427) * 100}%` }} title="Hard: 81" />
           </div>
         </div>
 

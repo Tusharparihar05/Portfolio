@@ -70,7 +70,7 @@ This portfolio is a **full-stack web application** designed to showcase my skill
 | 🧠 **Interactive Skills Section** | Animated progress bars with categorized tech stacks — visually representing proficiency across languages, frameworks, tools, and databases. |
 | 🃏 **Projects Showcase** | Glassmorphism-styled project cards with **status badges** (Deployed / Academic), **category filters** (All, Blockchain, Full Stack, AI & Full Stack), highlight chips, and direct links to GitHub repos, live demos, and deployments. |
 | 📅 **Education & Experience Timeline** | Interactive timeline with progressive scroll animations and an elegant alternating left-right layout that narrates the professional journey. |
-| 🏆 **Certifications & Achievements** | Grid layout with SVG avatars and built-in modal viewers for PDFs and images — showcasing Java certifications, Red Hat credentials, GATE 2026, LeetCode 50/100 day streaks, and Daily Coding Challenge badges (March, April & May 2026). |
+| 🏆 **Certifications & Achievements** | Grid layout with SVG avatars and built-in modal viewers for PDFs and images — showcasing Java certifications, Red Hat credentials, GATE 2026, LeetCode 50/100/200 day streaks, Annual Badge 2026, and 10 consecutive Daily Coding Challenge badges (Mar–Dec 2026). |
 | 📬 **Contact Form** | Fully functional contact form with **MongoDB persistence** and real-time **email notifications via Resend** — never miss an inquiry. |
 | 📥 **CV Download** | Download resume in both **PDF** and **DOCX** formats, served directly from the backend API. |
 | 🌗 **Dark / Light Theme** | Smooth theme toggle with fluid CSS transitions for a comfortable viewing experience in any environment. |
@@ -151,8 +151,8 @@ portfolio/
     </tr>
     <tr>
       <td><strong>🏠 Blockchain Land Registry</strong><br/><em>Decentralized Land Registration System</em></td>
-      <td>React · Polygon · Solidity · Web3.js · IPFS · OpenStreetMap</td>
-      <td>—</td>
+      <td>React · Polygon · Solidity · Ethers.js · IPFS · OpenStreetMap · QR · OCR</td>
+      <td><a href="https://land-registry-web3.vercel.app">🔗 Live</a> · <a href="https://github.com/Tusharparihar05/land-registry-web3">💻 Code</a></td>
     </tr>
     <tr>
       <td><strong>📚 Edulocker</strong><br/><em>Decentralized Academic Document Storage</em></td>
